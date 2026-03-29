@@ -7,108 +7,217 @@
 <style>
 body {
   margin: 0;
-    padding: 0;
-      background: linear-gradient(to top right, #ff9a9e, #fecfef);
-        font-family: 'Arial', sans-serif;
-          text-align: center;
-            overflow: hidden;
-            }
+  padding: 0;
+  background: radial-gradient(circle at top left, #ff9a9e, #fecfef, #ffdde1);
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
 
-            .container {
-              margin-top: 120px;
-              }
+.container {
+  margin-top: 80px;
+  position: relative;
+  z-index: 10;
+}
 
-              h1 {
-                font-size: 50px;
-                  color: white;
-                  }
+h1 {
+  font-size: 50px;
+  color: #fff;
+  text-shadow: 2px 2px 10px pink;
+}
 
-                  p {
-                    font-size: 20px;
-                      color: white;
-                      }
+p {
+  font-size: 20px;
+  color: #fff;
+  text-shadow: 1px 1px 5px #ff6f91;
+}
 
-                      button {
-                        padding: 15px 25px;
-                          font-size: 18px;
-                            border: none;
-                              border-radius: 12px;
-                                margin: 10px;
-                                  cursor: pointer;
-                                    transition: 0.3s;
-                                    }
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 15px;
+  margin: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(255,255,255,0.4);
+}
 
-                                    #yesBtn {
-                                      background-color: #fff;
-                                        color: red;
-                                        }
+#yesBtn {
+  background-color: #fff;
+  color: #ff4d6d;
+}
 
-                                        #noBtn {
-                                          background-color: #ff4d6d;
-                                            color: white;
-                                              position: absolute;
-                                              }
+#noBtn {
+  background-color: #ff4d6d;
+  color: #fff;
+  position: absolute;
+}
 
-                                              button:hover {
-                                                transform: scale(1.1);
-                                                }
+button:hover {
+  transform: scale(1.1);
+}
 
-                                                .heart {
-                                                  position: absolute;
-                                                    color: white;
-                                                      font-size: 20px;
-                                                        animation: float 5s linear infinite;
-                                                        }
+#quizContainer input {
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  margin: 5px;
+}
 
-                                                        @keyframes float {
-                                                          0% { transform: translateY(0); opacity: 1; }
-                                                            100% { transform: translateY(-800px); opacity: 0; }
-                                                            }
-                                                            </style>
-                                                            </head>
+#timer {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: yellow;
+  text-shadow: 1px 1px 5px red;
+}
 
-                                                            <body>
+#miniGame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 20;
+}
+.heartGame {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+}
+</style>
+</head>
 
-                                                            <div class="container">
-                                                              <h1>I Love You ❤️</h1>
-                                                                <p>Do you love me?</p>
+<body>
 
-                                                                  <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
-                                                                    <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+<div class="container" id="quizContainer">
+  <h1>💡 Solve these first!</h1>
+  <div id="timer">⏳ Time left: 30s</div>
+  <p>1. 2x + 8 = 10 → x = ?</p>
+  <input type="number" id="q1">
+  <p>2. 5 + 3 = ?</p>
+  <input type="number" id="q2">
+  <p>3. 7 - 4 = ?</p>
+  <input type="number" id="q3">
+  <br>
+  <button onclick="checkQuiz()">Submit ✅</button>
+  <p id="quizResponse"></p>
+</div>
 
-                                                                      <p id="response"></p>
-                                                                      </div>
+<div class="container" id="loveContainer" style="display:none;">
+  <h1>I Love You ❤️</h1>
+  <p>Do you love me?</p>
 
-                                                                      <script>
-                                                                      function yesClicked() {
-                                                                        document.getElementById("response").innerHTML = 
-                                                                            "YAYYY I LOVE YOU MORE 😭💖";
-                                                                            }
+  <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+  <button id="noBtn" onmouseover="moveButton()">No 😢</button>
 
-                                                                            function moveButton() {
-                                                                              let btn = document.getElementById("noBtn");
-                                                                                let x = Math.random() * window.innerWidth;
-                                                                                  let y = Math.random() * window.innerHeight;
-                                                                                    btn.style.left = x + "px";
-                                                                                      btn.style.top = y + "px";
-                                                                                      }
+  <p id="response"></p>
+</div>
 
-                                                                                      // floating hearts
-                                                                                      function createHeart() {
-                                                                                        let heart = document.createElement("div");
-                                                                                          heart.classList.add("heart");
-                                                                                            heart.innerHTML = "❤️";
-                                                                                              heart.style.left = Math.random() * 100 + "vw";
-                                                                                                heart.style.fontSize = Math.random() * 20 + 10 + "px";
-                                                                                                  document.body.appendChild(heart);
+<div id="miniGame"></div>
 
-                                                                                                    setTimeout(() => {
-                                                                                                        heart.remove();
-                                                                                                          }, 5000);
-                                                                                                          }
+<audio id="yesSound">
+  <source src="https://www.soundjay.com/buttons/sounds/button-3.mp3" type="audio/mpeg">
+</audio>
 
-                                                                                                          setInterval(createHeart, 300);
-                                                                                                          </script>
+<img id="loveImage" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" 
+style="display:none; width:300px; margin-top:20px; border-radius:20px; box-shadow:0 0 20px pink;">
 
-                                                                                                          </body>
-                                                                                                          </html>
+<script>
+let timeLeft = 30;
+let timerInterval;
+
+// === Quiz Timer ===
+function startTimer() {
+  timeLeft = 30;
+  document.getElementById("timer").innerText = `⏳ Time left: ${timeLeft}s`;
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").innerText = `⏳ Time left: ${timeLeft}s`;
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      alert("⏰ Time's up! Try again!");
+      resetQuiz();
+    }
+  }, 1000);
+}
+
+// Reset quiz
+function resetQuiz() {
+  document.getElementById("q1").value = '';
+  document.getElementById("q2").value = '';
+  document.getElementById("q3").value = '';
+  document.getElementById("quizResponse").innerText = '';
+  startTimer();
+}
+
+// === Quiz logic ===
+function checkQuiz() {
+  let q1 = Number(document.getElementById("q1").value);
+  let q2 = Number(document.getElementById("q2").value);
+  let q3 = Number(document.getElementById("q3").value);
+  
+  if(q1 === 1 && q2 === 8 && q3 === 3){
+    clearInterval(timerInterval);
+    document.getElementById("quizContainer").style.display = "none";
+    document.getElementById("loveContainer").style.display = "block";
+  } else {
+    document.getElementById("quizResponse").innerText = "Oops 😅 Try again!";
+  }
+}
+
+// === Love buttons ===
+function yesClicked() {
+  document.getElementById("response").innerHTML = "YAYYY I LOVE YOU MORE 😭💖";
+  document.getElementById("yesSound").play();
+  document.getElementById("loveImage").style.display = "block";
+  startMiniGame();
+}
+
+function moveButton() {
+  let btn = document.getElementById("noBtn");
+  let x = Math.random() * (window.innerWidth - btn.offsetWidth);
+  let y = Math.random() * (window.innerHeight - btn.offsetHeight);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+// === Mini-game: Catch the hearts ===
+function startMiniGame() {
+  let game = document.getElementById("miniGame");
+  game.style.display = "block";
+  
+  function createHeartGame() {
+    let heart = document.createElement("div");
+    heart.classList.add("heartGame");
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * (window.innerWidth - 50) + "px";
+    heart.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    game.appendChild(heart);
+    
+    heart.addEventListener("click", () => {
+      heart.remove();
+    });
+    
+    setTimeout(() => { if(heart.parentElement) heart.remove(); }, 4000);
+  }
+  
+  let heartInterval = setInterval(createHeartGame, 700);
+  
+  // Stop game after 20 hearts
+  setTimeout(() => {
+    clearInterval(heartInterval);
+    alert("Yay! You caught all the hearts! 💖");
+    game.style.display = "none";
+  }, 20000);
+}
+
+// Start quiz timer on page load
+startTimer();
+</script>
+
+</body>
+</html>
